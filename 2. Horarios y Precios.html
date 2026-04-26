@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios y Precios - Club De Box "La Cuna"</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        :root {
+            --rojo: #E63946;
+            --negro: #000000;
+            --blanco: #FFFFFF;
+            --gris-oscuro: #111111;
+        }
+
+        body {
+            background-color: var(--negro);
+            color: var(--blanco);
+            overflow-x: hidden;
+        }
+
+        /* ----- MENU DE NAVEGACION ----- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            border-bottom: 1px solid #333;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .logo-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-family: 'Bebas Neue';
+        }
+
+        .logo-icono {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icono img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ENLACES EN EL CENTRO */
+        .menu-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .menu-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-family: 'Bebas Neue';
+            letter-spacing: 1px;
+        }
+
+        .menu-links a:hover {
+            color: var(--rojo);
+        }
+
+        .menu-toggle {
+            display: block;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: var(--blanco);
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .menu-desplegable {
+            position: absolute;
+            top: 100%;
+            right: 5%;
+            background-color: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            min-width: 200px;
+            z-index: 100;
+            display: none;
+        }
+
+        .menu-desplegable.mostrar {
+            display: block;
+        }
+
+        .menu-desplegable a {
+            display: block;
+            color: var(--blanco);
+            text-decoration: none;
+            padding: 0.8rem 0;
+            font-size: 1.1rem;
+            font-family: 'Bebas Neue';
+            border-bottom: 1px solid #333;
+        }
+
+        .menu-desplegable a:last-child {
+            border-bottom: none;
+        }
+
+        .menu-desplegable a:hover {
+            color: var(--rojo);
+        }
+
+        /* ----- SECCION DE TRES COLUMNAS ----- */
+        #contenido {
+            padding: 2rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .columna {
+            background-color: var(--gris-oscuro);
+            padding: 1.5rem;
+            border-right: 1px solid #333;
+        }
+
+        .columna:last-child {
+            border-right: none;
+        }
+
+        .columna h2 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-family: 'Bebas Neue';
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .item-titulo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-nombre {
+            color: var(--rojo);
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .item-hora {
+            color: var(--rojo);
+            font-size: 1.2rem;
+            font-family: 'Bebas Neue';
+        }
+
+        .item-descripcion {
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.4;
+        }
+
+        .precios-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .precio-valor {
+            color: var(--rojo);
+            font-size: 1.5rem;
+            font-family: 'Bebas Neue';
+        }
+
+        @media (max-width: 768px) {
+            .menu-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            #contenido {
+                grid-template-columns: 1fr;
+            }
+            .columna {
+                border-right: none;
+                border-bottom: 1px solid #333;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU ARRIBA -->
+    <nav>
+        <div class="logo-menu">
+            <div class="logo-icono">
+                <img src="image.png" alt="Logo La Cuna">
+            </div>
+            <span>BOXING</span>
+        </div>
+
+        <!-- ENLACES EN EL CENTRO -->
+        <ul class="menu-links">
+            <li><a href="1. Inicio.html">INICIO</a></li>
+            <li><a href="2. Horarios y Precios.html">HORARIOS</a></li>
+            <li><a href="3. Nosotros.html">NOSOTROS</a></li>
+            <li><a href="4. Contactanos.html">CONTACTO</a></li>
+        </ul>
+
+        <button class="menu-toggle" id="menuBtn">☰</button>
+
+        <div class="menu-desplegable" id="menuDesplegable">
+            <a href="1. Inicio.html">1. INICIO</a>
+            <a href="2. Horarios y Precios.html">2. HORARIOS Y PRECIOS</a>
+            <a href="3. Nosotros.html">3. NOSOTROS</a>
+            <a href="4. Contactanos.html">4. CONTÁCTANOS</a>
+        </div>
+    </nav>
+
+    <!-- SECCION DE TRES COLUMNAS -->
+    <section id="contenido">
+        
+        <!-- COLUMNA 1 -->
+        <div class="columna">
+            <h2>CLASES<br>Y NIVELES</h2>
+
+            <div class="item">
+                <div class="item-titulo">
+                    <span class="item-nombre">PRINCIPIANTES</span>
+                    <span class="item-hora">/ 11</span>
+                </div>
+                <p class="item-descripcion">Entrenamiento básico para aprender los fundamentos del boxeo.</p>
+            </div>
+
+            <div class="item">
+                <div class="item-titulo">
+                    <span class="item-nombre">INTERMEDIO</span>
+                    <span class="item-hora">/ 20</span>
+                </div>
+                <p class="item-descripcion">Para quienes ya dominan lo básico y quieren mejorar técnica.</p>
+            </div>
+
+            <div class="item">
+                <div class="item-titulo">
+                    <span class="item-nombre">AVANZADO</span>
+                    <span class="item-hora">/ 03</span>
+                </div>
+                <p class="item-descripcion">Trabajo de alto rendimiento y preparación física completa.</p>
+            </div>
+
+            <div class="item">
+                <div class="item-titulo">
+                    <span class="item-nombre">COMPETENCIA</span>
+                    <span class="item-hora">/ 2.80</span>
+                </div>
+                <p class="item-descripcion">Entrenamiento especializado para peleadores y sparring.</p>
+            </div>
+        </div>
+
+        <!-- COLUMNA 2 -->
+        <div class="columna">
+            <h2>HORARIOS<br>DE CLASES</h2>
+
+            <div class="item">
+                <div class="item-titulo">
+                    <span class="item-nombre">LUNES A VIERNES</span>
+                    <span class="item-hora">8:00 AM - 10:00 AM</span>
+                </div>
+                <p class="item-descripcion">Sesión matutina de técnica y condición física.</p>
+            </div>
+
+            <div class="item">
+                <div class="item-titulo">
+                    <span class="item-nombre">LUNES A VIERNES</span>
+                    <span class="item-hora">5:00 PM - 7:00 PM</span>
+                </div>
+                <p class="item-descripcion">Entrenamiento vespertino con mayor intensidad.</p>
+            </div>
+
+            <div class="item">
+                <div class="item-titulo">
+                    <span class="item-nombre">SÁBADOS</span>
+                    <span class="item-hora">9:00 AM - 12:00 PM</span>
+                </div>
+                <p class="item-descripcion">Clases abiertas y trabajo específico de saco.</p>
+            </div>
+
+            <div class="item">
+                <div class="item-titulo">
+                    <span class="item-nombre">DOMINGOS</span>
+                    <span class="item-hora">Cerrado</span>
+                </div>
+                <p class="item-descripcion">Día de descanso y recuperación muscular.</p>
+            </div>
+        </div>
+
+        <!-- COLUMNA 3 -->
+        <div class="columna">
+            <h2>PRECIOS<br>Y MENSUALIDADES</h2>
+
+            <div class="item">
+                <div class="precios-container">
+                    <span class="item-nombre">MENSUALIDAD</span>
+                    <span class="precio-valor">$ 500.00</span>
+                </div>
+                <p class="item-descripcion">Acceso completo a todas las clases y áreas del gimnasio.</p>
+            </div>
+
+            <div class="item">
+                <div class="precios-container">
+                    <span class="item-nombre">CLASE SUELTA</span>
+                    <span class="precio-valor">$ 80.00</span>
+                </div>
+                <p class="item-descripcion">Pago por clase individual, ideal para probar antes de inscribirse.</p>
+            </div>
+
+            <div class="item">
+                <div class="precios-container">
+                    <span class="item-nombre">PASE SEMANAL</span>
+                    <span class="precio-valor">$ 200.00</span>
+                </div>
+                <p class="item-descripcion">Acceso ilimitado durante 7 días consecutivos.</p>
+            </div>
+
+            <div class="item">
+                <div class="precios-container">
+                    <span class="item-nombre">ENTRENADOR PERSONAL</span>
+                    <span class="precio-valor">$ 350.00/hr</span>
+                </div>
+                <p class="item-descripcion">Clase privada con atención totalmente personalizada.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SCRIPT PARA ABRIR Y CERRAR EL MENU -->
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const menuDesplegable = document.getElementById('menuDesplegable');
+
+        menuBtn.addEventListener('click', () => {
+            menuDesplegable.classList.toggle('mostrar');
+        });
+    </script>
+
+</body>
+</html>

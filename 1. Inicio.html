@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Club De Box "La Cuna"</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        :root {
+            --rojo: #E63946;
+            --negro: #000000;
+            --blanco: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--negro);
+            color: var(--blanco);
+            overflow-x: hidden;
+        }
+
+        /* ----- MENU DE NAVEGACION ----- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .logo-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-family: 'Bebas Neue';
+        }
+
+        .logo-icono {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icono img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ENLACES EN EL CENTRO */
+        .menu-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .menu-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-family: 'Bebas Neue';
+            letter-spacing: 1px;
+        }
+
+        .menu-links a:hover {
+            color: var(--rojo);
+        }
+
+        /* BOTON MENU HAMBURGUESA */
+        .menu-toggle {
+            display: block;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: var(--blanco);
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        /* MENU DESPLEGABLE - OCULTO POR DEFECTO */
+        .menu-desplegable {
+            position: absolute;
+            top: 100%;
+            right: 5%;
+            background-color: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            min-width: 200px;
+            z-index: 100;
+            display: none;
+        }
+
+        .menu-desplegable.mostrar {
+            display: block;
+        }
+
+        .menu-desplegable a {
+            display: block;
+            color: var(--blanco);
+            text-decoration: none;
+            padding: 0.8rem 0;
+            font-size: 1.1rem;
+            font-family: 'Bebas Neue';
+            border-bottom: 1px solid #333;
+        }
+
+        .menu-desplegable a:last-child {
+            border-bottom: none;
+        }
+
+        .menu-desplegable a:hover {
+            color: var(--rojo);
+        }
+
+        /* ----- SECCION INICIO ----- */
+        #inicio {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            padding: 2rem;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .logo-grande {
+            width: clamp(200px, 50vw, 350px);
+            height: clamp(200px, 50vw, 350px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-grande img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .texto-inicio {
+            text-align: center;
+        }
+
+        .texto-inicio h1 {
+            font-size: clamp(3rem, 12vw, 6rem);
+            font-family: 'Bebas Neue';
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+
+        .boton-unete {
+            background-color: var(--rojo);
+            color: var(--blanco);
+            border: none;
+            padding: clamp(0.8rem, 2vw, 1rem) clamp(2rem, 5vw, 3rem);
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-family: 'Bebas Neue';
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(230, 57, 70, 0.5);
+            transition: all 0.3s;
+        }
+
+        .boton-unete:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            .menu-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            #inicio {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU ARRIBA -->
+    <nav>
+        <div class="logo-menu">
+            <div class="logo-icono">
+                <img src="image.png" alt="Logo La Cuna">
+            </div>
+            <span>BOXING</span>
+        </div>
+
+        <!-- ENLACES EN EL CENTRO -->
+        <ul class="menu-links">
+            <li><a href="1. Inicio.html">INICIO</a></li>
+            <li><a href="2. Horarios y Precios.html">HORARIOS</a></li>
+            <li><a href="3. Nosotros.html">NOSOTROS</a></li>
+            <li><a href="4. Contactanos.html">CONTACTO</a></li>
+        </ul>
+
+        <!-- BOTON MENU -->
+        <button class="menu-toggle" id="menuBtn">☰</button>
+
+        <!-- MENU DESPLEGABLE -->
+        <div class="menu-desplegable" id="menuDesplegable">
+            <a href="1. Inicio.html">1. INICIO</a>
+            <a href="2. Horarios y Precios.html">2. HORARIOS Y PRECIOS</a>
+            <a href="3. Nosotros.html">3. NOSOTROS</a>
+            <a href="4. Contactanos.html">4. CONTÁCTANOS</a>
+        </div>
+    </nav>
+
+    <!-- SECCION INICIO -->
+    <section id="inicio">
+        <div class="logo-grande">
+            <img src="image.png" alt="Logo La Cuna">
+        </div>
+
+        <div class="texto-inicio">
+            <h1>BOXING<br>ELITE CLUB</h1>
+            <button class="boton-unete">JOIN NOW</button>
+        </div>
+    </section>
+
+    <!-- SCRIPT PARA ABRIR Y CERRAR EL MENU -->
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const menuDesplegable = document.getElementById('menuDesplegable');
+
+        menuBtn.addEventListener('click', () => {
+            menuDesplegable.classList.toggle('mostrar');
+        });
+    </script>
+
+</body>
+</html>
